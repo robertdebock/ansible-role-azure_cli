@@ -22,6 +22,7 @@ _azure_cli_apt_codename_map:
 
 azure_cli_apt_codename: "{{ _azure_cli_apt_codename_map[ansible_facts['os_family']][ansible_facts['distribution_release']] | default(ansible_facts['distribution_release']) }}"
 
-# Microsoft only publishes an old EL 7 rpm for Fedora (rejected by current rpm, no digest), use pip there. Distributions
-# without a supported package manager use pip as well.
-azure_cli_install_with_pip: "{{ ansible_facts['distribution'] == 'Fedora' or ansible_facts['pkg_mgr'] not in [ 'apt', 'yum', 'dnf', 'zypper', 'dnf5' ] }}"
+# Microsoft only publishes an old EL 7 rpm for Fedora (rejected by current rpm, no digest), use pip there. The same goes for
+# openSUSE Leap (Microsoft's repositories hold no usable azure-cli rpm); openSUSE Tumbleweed packages azure-cli itself.
+# Distributions without a supported package manager use pip as well.
+azure_cli_install_with_pip: "{{ ansible_facts['distribution'] in [ 'Fedora', 'openSUSE Leap' ] or ansible_facts['pkg_mgr'] not in [ 'apt', 'yum', 'dnf', 'zypper', 'dnf5' ] }}"

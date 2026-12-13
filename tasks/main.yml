@@ -21,14 +21,6 @@
     - ansible_facts['pkg_mgr'] in [ "yum", "dnf", "dnf5" ]
     - not azure_cli_install_with_pip
 
-- name: Add zypper repository
-  community.general.zypper_repository:
-    name: AzureCLI
-    repo: 'https://packages.microsoft.com/yumrepos/azure-cli'
-    state: present
-  when:
-    - ansible_facts['pkg_mgr'] in [ "zypper" ]
-
 - name: Install required packages for Azure CLI
   ansible.builtin.package:
     name: "{{ azure_cli_required_packages }}"
